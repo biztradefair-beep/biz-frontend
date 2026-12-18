@@ -21,7 +21,7 @@ import {
 } from "@/components/home-skeletons";
 import HomeTradeFairsSearch from "@/components/home/HomeTradeFairsSearch";
 
-/** Home uses request-scoped geo (`headers`) and legacy `noStore()` in trending; cannot be fully static. */
+/** Home uses request-scoped geo (`headers`) and legacy `noStore()` in trending; cannot be fully static. build */
 export const dynamic = "force-dynamic";
 
 export default function Home() {
