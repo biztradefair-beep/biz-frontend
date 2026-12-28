@@ -18,6 +18,7 @@ import {
   fetchVenueById,
   patchVenue,
   bulkApproveVenues,
+  bulkDeleteVenues,
   sendVenueAccountEmail,
 } from "../services/venues.api"
 import type { Venue, VenueEditFormData, VenueListingStatus, VenueTab } from "../types/venue.types"
@@ -35,7 +36,9 @@ export function useVenueManagement(initialTab: VenueTab = "all") {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set())
   const [bulkApprovalIds, setBulkApprovalIds] = useState<string[]>([])
   const [isApproving, setIsApproving] = useState(false)
+  const [isDeleting, setIsDeleting] = useState(false)
   const approvalInProgress = useRef(false)
+  const deletionInProgress = useRef(false)
   const [selectedVenue, setSelectedVenue] = useState<Venue | null>(null)
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
   const [isViewDialogOpen, setIsViewDialogOpen] = useState(false)
@@ -295,6 +298,37 @@ export function useVenueManagement(initialTab: VenueTab = "all") {
     }
   }
 
+  const handleBulkDeleteVenues = async (venueIds: string[]): Promise<boolean> => {
+    if (deletionInProgress.current) return false
+    const ids = [...new Set(venueIds.filter(Boolean))]
+    if (ids.length === 0) {
+      toast.error("Select at least one venue to delete")
+      return false
+    }
+    deletionInProgress.current = true
+    setIsDeleting(true)
+    try {
+      const result = await bulkDeleteVenues(ids)
+      if (result.success === false) throw new Error("Delete failed")
+      setSelectedIds(new Set())
+      await loadVenues()
+      const deletedCount = result.deletedCount ?? 0
+      const skippedCount = result.skippedCount ?? 0
+      toast.success(
+        result.message ||
+          `Deleted ${deletedCount} venue(s).${skippedCount > 0 ? ` Skipped ${skippedCount} venue(s) with events.` : ""}`,
+      )
+      return true
+    } catch (error) {
+      console.error("Error bulk-deleting venues:", error)
+      toast.error("Failed to delete selected venues")
+      return false
+    } finally {
+      deletionInProgress.current = false
+      setIsDeleting(false)
+    }
+  }
+
   const handleRejectVenue = async (venueId: string, _reason: string) => {
     try {
       await patchVenue(venueId, { isVerified: false, isActive: true })
@@ -388,6 +422,7 @@ export function useVenueManagement(initialTab: VenueTab = "all") {
     bulkSelection,
     bulkApprovalIds,
     isApproving,
+    isDeleting,
     openApproveVenue,
     searchTerm,
     setSearchTerm,
@@ -421,6 +456,7 @@ export function useVenueManagement(initialTab: VenueTab = "all") {
     loadVenues,
     handleApproveVenue,
     handleBulkApproveVenues,
+    handleBulkDeleteVenues,
     handleRejectVenue,
     handleEditVenue,
     handleAddVenue,

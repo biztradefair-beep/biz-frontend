@@ -45,6 +45,20 @@ export async function bulkApproveVenues(ids: string[]) {
   })
 }
 
+export async function bulkDeleteVenues(ids: string[]) {
+  return adminApi<{
+    success?: boolean
+    deletedCount?: number
+    skippedCount?: number
+    deletedIds?: string[]
+    skippedVenues?: Array<{ id: string; venueName: string; eventCount: number }>
+    message?: string
+  }>("/venues/bulk-delete", {
+    method: "POST",
+    body: { ids },
+  })
+}
+
 export async function deleteVenue(venueId: string) {
   return adminApi(`/venues/${venueId}`, { method: "DELETE" })
 }
