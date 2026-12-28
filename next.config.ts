@@ -43,6 +43,8 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    // Bypass Vercel image optimization
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",

@@ -38,7 +38,11 @@ async function readApiResponseText(response: Response, path: string): Promise<st
   }
 }
 
-const DEFAULT_BACKEND_API_ORIGIN = "http://localhost:4000";
+const DEFAULT_BACKEND_API_ORIGIN =
+  process.env.NODE_ENV === "production"
+    ? "https://api.biztradefairs.com"
+    : "http://localhost:4000";
+
 
 function trimmedNextPublicApiUrl(): string {
   const v = process.env.NEXT_PUBLIC_API_URL;
