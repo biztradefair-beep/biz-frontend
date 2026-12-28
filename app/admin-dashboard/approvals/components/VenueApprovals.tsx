@@ -112,6 +112,7 @@ export default function VenueApprovals() {
         try {
             const deleted = await vm.handleBulkDeleteVenues(bulkDeleteIds)
             if (deleted) {
+                setSelectedIds(new Set())
                 setDeleteSelectedIds(new Set())
                 setBulkDeleteIds([])
                 setIsDeleteDialogOpen(false)
@@ -197,6 +198,7 @@ export default function VenueApprovals() {
                         onSelectedIdsChange={setSelectedIds}
                         onApproveAll={() => openBulkApprove(pendingList.map((v) => v.id))}
                         onApproveSelected={() => openBulkApprove([...selectedIds])}
+                        onDeleteSelected={() => openBulkDelete([...selectedIds])}
                         onApproveOne={openSingleApprove}
                         busy={busy}
                     />
@@ -453,6 +455,7 @@ function VenueList({
     onSelectedIdsChange,
     onApproveAll,
     onApproveSelected,
+    onDeleteSelected,
     onApproveOne,
     busy = false,
 }: {
@@ -463,6 +466,7 @@ function VenueList({
     onSelectedIdsChange?: (next: Set<string>) => void
     onApproveAll?: () => void
     onApproveSelected?: () => void
+    onDeleteSelected?: () => void
     onApproveOne?: (venue: Venue) => void
     busy?: boolean
 }) {
@@ -514,6 +518,7 @@ function VenueList({
                     onSelectAll={toggleAll}
                     onApproveSelected={() => onApproveSelected?.()}
                     onApproveAll={() => onApproveAll?.()}
+                    onDeleteSelected={onDeleteSelected}
                     approving={busy}
                 />
             )}

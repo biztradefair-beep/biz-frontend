@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
-import { CheckCheck, Loader2 } from "lucide-react"
+import { CheckCheck, Loader2, Trash2 } from "lucide-react"
 
 type ApprovalBulkActionsProps = {
   entity: string
@@ -11,6 +11,7 @@ type ApprovalBulkActionsProps = {
   onSelectAll: (checked: boolean) => void
   onApproveSelected: () => void
   onApproveAll: () => void
+  onDeleteSelected?: () => void
   disabled?: boolean
   selecting?: boolean
   approving?: boolean
@@ -18,7 +19,7 @@ type ApprovalBulkActionsProps = {
 
 export function ApprovalBulkActions({
   entity, totalCount, selectedCount, onSelectAll, onApproveSelected, onApproveAll,
-  disabled = false, selecting = false, approving = false,
+  onDeleteSelected, disabled = false, selecting = false, approving = false,
 }: ApprovalBulkActionsProps) {
   const busy = disabled || selecting || approving
   const allSelected = totalCount > 0 && selectedCount === totalCount
@@ -47,6 +48,17 @@ export function ApprovalBulkActions({
           {selecting || approving ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : <CheckCheck className="mr-1.5 h-4 w-4" />}
           {approving ? "Approving..." : `Approve all ${entity} (${totalCount})`}
         </Button>
+        {onDeleteSelected && (
+          <Button
+            size="sm"
+            variant="destructive"
+            disabled={busy || selectedCount === 0}
+            onClick={onDeleteSelected}
+          >
+            <Trash2 className="mr-1.5 h-4 w-4" />
+            Delete selected{selectedCount > 0 ? ` (${selectedCount})` : ""}
+          </Button>
+        )}
       </div>
     </div>
   )
