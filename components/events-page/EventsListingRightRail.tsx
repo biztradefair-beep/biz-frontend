@@ -23,7 +23,7 @@ export function EventsListingRightRail({
   onVisit,
 }: EventsListingRightRailProps) {
   return (
-    <div className="lg:col-span-4 order-3 w-full">
+    <div className="lg:col-span-3 order-3 w-full">
       <div className={`lg:sticky ${EVENTS_LISTING_STICKY_TOP_CLASS} z-10 space-y-6 self-start`}>
         <div className="w-full">
           <AdCard />
