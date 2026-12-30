@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { devLog } from "@/lib/dev-log"
 import { useState, useMemo, useEffect, useRef, type CSSProperties } from "react"
@@ -826,7 +826,7 @@ export default function EventsPageContent({
             clearAllFilters={clearAllFilters}
           />
 
-          <div className="lg:col-span-5 order-1 lg:order-2 w-full min-w-0">
+          <div className="lg:col-span-6 order-1 lg:order-2 w-full min-w-0">
             <EventsListingListBanner
               surfaceStyle={listingBannerSurfaceStyle}
               title={bannerTitle}

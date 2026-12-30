@@ -39,44 +39,36 @@ export function EventsListingEventCard({
   return (
     // Updated: Added border, shadow, and hover effects
     <div className="bg-white border border-gray-200 rounded-sm overflow-hidden w-full shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.15)] hover:border-[#002C71]/30">
-      {/* Reduced padding and spacing */}
-      <div className="px-3 pt-2 sm:px-4 sm:pt-2.5">
-        <Link href={path} className="group block" onClick={onNavigate}>
-          <p className="mb-0.5 text-[10px] font-medium text-gray-600 sm:text-xs">
-            {formatListingDateShort(event.timings.startDate)}
-            {event.timings.endDate && <> - {formatListingDateShort(event.timings.endDate)}</>} {formatListingYear(event.timings.startDate)}
-          </p>
-          <div className="flex flex-wrap items-start gap-2">
-            {/* Reduced heading font size */}
-            <h3 className="type-event-card-title min-w-0 flex-1 text-left text-[15px] leading-tight text-[#1F5D84] break-words sm:text-[17px] group-hover:underline">
-              {event.title}
-            </h3>
-            {event.isVerified ? (
-              <EventListingVerifiedBadge
-                event={event}
-                className="shrink-0 self-start p-0 pt-0.5 [&_img]:h-7 [&_img]:max-h-7 [&_img]:max-w-[90px]"
-              />
-            ) : null}
-          </div>
-        </Link>
-      </div>
-
-      {/* Reduced min-height */}
-      <div className="flex flex-col md:flex-row md:items-start">
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col px-3 pb-2 pt-1 sm:px-4 sm:pb-2 sm:pt-2">
+      {/* Card body: details on the left, logo/image on the right */}
+      <div className="flex flex-col md:flex-row md:items-stretch">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col px-3 pb-2 pt-3 sm:px-4 sm:pb-2.5 sm:pt-3.5">
           <Link href={path} className="group flex min-h-0 min-w-0 flex-1 flex-col" onClick={onNavigate}>
-            <p className="mb-1 flex items-center text-[11px] font-normal font-sans text-[#212529] sm:text-xs">
+            <p className="mb-0.5 text-[10px] font-medium text-gray-600 sm:text-xs">
+              {formatListingDateShort(event.timings.startDate)}
+              {event.timings.endDate && <> - {formatListingDateShort(event.timings.endDate)}</>} {formatListingYear(event.timings.startDate)}
+            </p>
+            <div className="mb-1.5 flex flex-wrap items-start gap-2">
+              <h3 className="type-event-card-title min-w-0 flex-1 text-left text-[15px] leading-tight text-[#1F5D84] break-words sm:text-[17px] group-hover:underline">
+                {event.title}
+              </h3>
+              {event.isVerified ? (
+                <EventListingVerifiedBadge
+                  event={event}
+                  className="shrink-0 self-start p-0 pt-0.5 [&_img]:h-7 [&_img]:max-h-7 [&_img]:max-w-[90px]"
+                />
+              ) : null}
+            </div>
+
+            <p className="mb-1.5 flex items-center text-[11px] font-normal font-sans text-[#212529] sm:text-xs">
               <MapPin className="mr-1 h-3 w-3 shrink-0 text-[#6C757D] sm:h-3.5 sm:w-3.5" />
               <span className="line-clamp-1">
                 {event.location?.city}, {event.location?.country}
               </span>
             </p>
 
-            {/* Updated: 3 lines with truncation */}
             <p
               className="
-                mb-1.5
-                max-w-[95%]
+                mb-2
                 text-left
                 break-words
                 whitespace-normal
@@ -116,18 +108,16 @@ export function EventsListingEventCard({
           </Link>
         </div>
 
-        <div className="flex w-full shrink-0 flex-col items-stretch md:w-[140px] md:shrink-0">
-          <div className="flex flex-1 flex-col px-3 pb-1.5 pt-1.5 md:px-3 md:pb-1.5 md:pl-0 md:pt-2">
-            <div className="mt-auto w-full">
-              <EventListingCardImages href={path} urls={normalizeEventImageUrls(evRecord)} title={event.title} />
-            </div>
+        <div className="flex w-full shrink-0 flex-col items-center justify-center px-3 pb-2 pt-1 md:w-[216px] md:px-0 md:py-3 md:pr-4">
+          <div className="w-full">
+            <EventListingCardImages href={path} urls={normalizeEventImageUrls(evRecord)} title={event.title} />
           </div>
         </div>
       </div>
 
       {/* Reduced padding */}
       <div
-        className="flex flex-nowrap items-center gap-2 px-3 py-1 sm:px-4 sm:gap-3"
+        className="flex flex-nowrap items-center gap-2 px-3 py-1.5 sm:px-4 sm:gap-3"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="min-w-0 flex-1 overflow-hidden">

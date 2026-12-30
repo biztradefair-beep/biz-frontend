@@ -33,7 +33,7 @@ export function EventListingCardImages({
   }, [count, key])
 
   const viewportClass =
-    "relative mx-auto h-[96px] w-full max-w-lg overflow-hidden rounded-sm bg-slate-100 md:mx-0 md:h-[96px] md:w-[136px] md:max-w-none"
+    "relative mx-auto h-[160px] w-full max-w-lg overflow-hidden rounded-sm bg-slate-50 md:ml-auto md:mr-0 md:h-[140px] md:w-[200px] md:max-w-none"
 
   const carouselDots = (
     <div
@@ -71,8 +71,8 @@ export function EventListingCardImages({
               src={slides[0]}
               alt={title}
               fill
-              sizes="(max-width: 768px) 100vw, 136px"
-              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 200px"
+              className="object-contain"
             />
           </div>
         </Link>
@@ -98,8 +98,8 @@ export function EventListingCardImages({
                   src={src}
                   alt={i === 0 ? title : ""}
                   fill
-                  sizes="(max-width: 768px) 100vw, 136px"
-                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 200px"
+                  className="object-contain"
                 />
               </div>
             ))}
